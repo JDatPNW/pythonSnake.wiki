@@ -97,3 +97,88 @@ This project is open-source and available under the MIT License. You are free to
 
 Have fun playing Snake and training your DQN agent!
 
+# Code Base Explanation
+
+This section provides a detailed explanation of the code base for the Snake Game with DQN Agent project. It covers classes, functions, parameters, and variables used in the code.
+
+## `DQNAgent.py`
+
+### `DQNAgent` Class
+
+- **Parameters**:
+  - `REPLAY_MEMORY_SIZE`: Size of the replay memory.
+  - `MIN_REPLAY_MEMORY_SIZE`: Minimum number of steps in the memory to start training.
+  - `MINIBATCH_SIZE`: Number of steps (samples) used for training.
+  - `UPDATE_TARGET_EVERY`: Target network update frequency.
+  - `DISCOUNT`: Discount factor/alpha.
+  - `WIDTH`: Width of the game field.
+  - `HEIGHT`: Height of the game field.
+  - `ACTION_SPACE_SIZE`: Number of possible actions.
+  - `TF_VERBOSE`: TensorFlow verbose mode.
+
+- **Functions**:
+  - `get_qs(state)`: Get Q-values for the current state.
+  - `update_replay_memory(step)`: Update the replay memory.
+  - `train(done, step_count)`: Train the neural network.
+
+## `snakeGame.py`
+
+### `snakeGame` Class
+
+- **Parameters**:
+  - `WIDTH`: Width of the game field.
+  - `HEIGHT`: Height of the game field.
+  - `LENGTH`: Initial length of the snake.
+  - `NUM_FRUIT`: Number of fruits in the game.
+  - `CAN_PORT`: Flag to allow the snake to teleport.
+
+- **Functions**:
+  - `initGame()`: Initialize the game and create the field.
+  - `update_field()`: Update the game field.
+  - `update_snake()`: Update the snake's position and check for collisions.
+  - `eat()`: Check if the snake eats a fruit.
+  - `control(action)`: Control the snake's direction.
+
+## `archiver.py`
+
+### `Archiver` Class
+
+- **Parameters**:
+  - `AGGREGATE_STATS_EVERY`: Episodes used for averaging for plotting.
+  - `EXPERIMENT_NAME`: Name of the experiment for archiving.
+
+- **Functions**:
+  - `appendLists(episode_reward, epsilon, step_count, fruit_counter)`: Append episode statistics.
+  - `averageLists()`: Calculate and store average statistics.
+  - `saveFig()`: Generate and save plots.
+
+## `logger.py`
+
+### `Logger` Class
+
+- **Functions**:
+  - `log(episode, step, reward, reward_overall, action, direction, head, dead, epsilon, run_into_self, cause)`: Log game and agent information.
+
+## `snakeDQN.py`
+
+- **Variables**:
+  - `ACTION_SPACE_SIZE`: Number of possible actions.
+  - `WIDTH`: Width of the game field.
+  - `HEIGHT`: Height of the game field.
+  - `START_LENGTH`: Starting length for the snake.
+  - `NUM_FRUIT`: Number of apples spawned.
+  - `CAN_PORT`: Flag to allow the snake to come back from the opposite side.
+  - `EPISODES`: Number of training episodes.
+  - `DISCOUNT`: Discount factor/alpha.
+  - `REPLAY_MEMORY_SIZE`: Size of the replay memory.
+  - `MIN_REPLAY_MEMORY_SIZE`: Minimum number of steps in memory to start training.
+  - `MINIBATCH_SIZE`: Number of steps/samples for training.
+  - `UPDATE_TARGET_EVERY`: Terminal states (end of episodes).
+  - `AGGREGATE_STATS_EVERY`: Episodes used for averaging for plotting.
+  - `LOG_EVERY_STEP`: Log into console every step.
+  - `TF_VERBOSE`: TensorFlow verbose mode.
+  - `EXPERIMENT_NAME`: Name of the experiment for archiving.
+
+- **Functions**:
+  - `main()`: Main function to run game episodes and train the DQN agent.
+
