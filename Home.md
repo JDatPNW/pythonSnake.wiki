@@ -99,57 +99,79 @@ Have fun playing Snake and training your DQN agent!
 
 # Code Base Explanation
 
-This section provides a detailed explanation of the code base for the Snake Game with DQN Agent project. It covers classes, functions, parameters, and variables used in the code.
+This section provides a detailed explanation of the code base for the Snake Game with DQN Agent project. It covers classes, functions, parameters, variables, and arguments used in the code.
 
 ## `DQNAgent.py`
 
 ### `DQNAgent` Class
 
 - **Parameters**:
-  - `REPLAY_MEMORY_SIZE`: Size of the replay memory.
-  - `MIN_REPLAY_MEMORY_SIZE`: Minimum number of steps in the memory to start training.
-  - `MINIBATCH_SIZE`: Number of steps (samples) used for training.
-  - `UPDATE_TARGET_EVERY`: Target network update frequency.
-  - `DISCOUNT`: Discount factor/alpha.
-  - `WIDTH`: Width of the game field.
-  - `HEIGHT`: Height of the game field.
-  - `ACTION_SPACE_SIZE`: Number of possible actions.
-  - `TF_VERBOSE`: TensorFlow verbose mode.
+  - `REPLAY_MEMORY_SIZE` (int): Size of the replay memory.
+  - `MIN_REPLAY_MEMORY_SIZE` (int): Minimum number of steps in the memory to start training.
+  - `MINIBATCH_SIZE` (int): Number of steps (samples) used for training.
+  - `UPDATE_TARGET_EVERY` (int): Target network update frequency.
+  - `DISCOUNT` (float): Discount factor/alpha.
+  - `WIDTH` (int): Width of the game field.
+  - `HEIGHT` (int): Height of the game field.
+  - `ACTION_SPACE_SIZE` (int): Number of possible actions.
+  - `TF_VERBOSE` (bool): TensorFlow verbose mode.
 
 - **Functions**:
   - `get_qs(state)`: Get Q-values for the current state.
+    - `state` (np.ndarray): The current state represented as a NumPy array.
+
   - `update_replay_memory(step)`: Update the replay memory.
+    - `step` (tuple): A tuple containing information for updating the replay memory.
+      - `current_state` (np.ndarray): The current state represented as a NumPy array.
+      - `action` (int): The action taken.
+      - `reward` (float): The reward received for the action.
+      - `new_state` (np.ndarray): The new state after the action.
+      - `done` (bool): A boolean indicating if the episode is done.
+
   - `train(done, step_count)`: Train the neural network.
+    - `done` (bool): A boolean indicating if the episode is done.
+    - `step_count` (int): The current step count.
 
 ## `snakeGame.py`
 
 ### `snakeGame` Class
 
 - **Parameters**:
-  - `WIDTH`: Width of the game field.
-  - `HEIGHT`: Height of the game field.
-  - `LENGTH`: Initial length of the snake.
-  - `NUM_FRUIT`: Number of fruits in the game.
-  - `CAN_PORT`: Flag to allow the snake to teleport.
+  - `WIDTH` (int): Width of the game field.
+  - `HEIGHT` (int): Height of the game field.
+  - `LENGTH` (int): Initial length of the snake.
+  - `NUM_FRUIT` (int): Number of fruits in the game.
+  - `CAN_PORT` (bool): Flag to allow the snake to teleport.
 
 - **Functions**:
   - `initGame()`: Initialize the game and create the field.
+
   - `update_field()`: Update the game field.
+
   - `update_snake()`: Update the snake's position and check for collisions.
+
   - `eat()`: Check if the snake eats a fruit.
+
   - `control(action)`: Control the snake's direction.
+    - `action` (int): The action that controls the snake's direction.
 
 ## `archiver.py`
 
 ### `Archiver` Class
 
 - **Parameters**:
-  - `AGGREGATE_STATS_EVERY`: Episodes used for averaging for plotting.
-  - `EXPERIMENT_NAME`: Name of the experiment for archiving.
+  - `AGGREGATE_STATS_EVERY` (int): Episodes used for averaging for plotting.
+  - `EXPERIMENT_NAME` (str): Name of the experiment for archiving.
 
 - **Functions**:
   - `appendLists(episode_reward, epsilon, step_count, fruit_counter)`: Append episode statistics.
+    - `episode_reward` (float): The total reward obtained in an episode of the game.
+    - `epsilon` (float): Epsilon value used in reinforcement learning algorithms.
+    - `step_count` (int): The number of steps taken in the episode.
+    - `fruit_counter` (int): The number of fruits eaten in each episode.
+
   - `averageLists()`: Calculate and store average statistics.
+
   - `saveFig()`: Generate and save plots.
 
 ## `logger.py`
@@ -158,27 +180,37 @@ This section provides a detailed explanation of the code base for the Snake Game
 
 - **Functions**:
   - `log(episode, step, reward, reward_overall, action, direction, head, dead, epsilon, run_into_self, cause)`: Log game and agent information.
+    - `episode` (int): The episode number of the log entry.
+    - `step` (int): The step number or iteration in the training process.
+    - `reward` (float): The reward received at a particular step in the episode.
+    - `reward_overall` (float): The overall reward accumulated in the episode.
+    - `action` (int): The action taken by the agent.
+    - `direction` (list): The current direction of the snake's head.
+    - `head` (list): The current position of the snake's head in the game.
+    - `dead` (bool): A boolean indicating if the agent is dead.
+    - `epsilon` (float): The exploration rate of the agent.
+    - `run_into_self` (bool): A boolean indicating if the snake ran into itself.
+    - `cause` (str): The cause of the snake's death.
 
 ## `snakeDQN.py`
 
 - **Variables**:
-  - `ACTION_SPACE_SIZE`: Number of possible actions.
-  - `WIDTH`: Width of the game field.
-  - `HEIGHT`: Height of the game field.
-  - `START_LENGTH`: Starting length for the snake.
-  - `NUM_FRUIT`: Number of apples spawned.
-  - `CAN_PORT`: Flag to allow the snake to come back from the opposite side.
-  - `EPISODES`: Number of training episodes.
-  - `DISCOUNT`: Discount factor/alpha.
-  - `REPLAY_MEMORY_SIZE`: Size of the replay memory.
-  - `MIN_REPLAY_MEMORY_SIZE`: Minimum number of steps in memory to start training.
-  - `MINIBATCH_SIZE`: Number of steps/samples for training.
-  - `UPDATE_TARGET_EVERY`: Terminal states (end of episodes).
-  - `AGGREGATE_STATS_EVERY`: Episodes used for averaging for plotting.
-  - `LOG_EVERY_STEP`: Log into console every step.
-  - `TF_VERBOSE`: TensorFlow verbose mode.
-  - `EXPERIMENT_NAME`: Name of the experiment for archiving.
+  - `ACTION_SPACE_SIZE` (int): Number of possible actions.
+  - `WIDTH` (int): Width of the game field.
+  - `HEIGHT` (int): Height of the game field.
+  - `START_LENGTH` (int): Starting length for the snake.
+  - `NUM_FRUIT` (int): Number of apples spawned.
+  - `CAN_PORT` (bool): Flag to allow the snake to come back from the opposite side.
+  - `EPISODES` (int): Number of training episodes.
+  - `DISCOUNT` (float): Discount factor/alpha.
+  - `REPLAY_MEMORY_SIZE` (int): Size of the replay memory.
+  - `MIN_REPLAY_MEMORY_SIZE` (int): Minimum number of steps in memory to start training.
+  - `MINIBATCH_SIZE` (int): Number of steps/samples for training.
+  - `UPDATE_TARGET_EVERY` (int): Terminal states (end of episodes).
+  - `AGGREGATE_STATS_EVERY` (int): Episodes used for averaging for plotting.
+  - `LOG_EVERY_STEP` (bool): Log into the console every step.
+  - `TF_VERBOSE` (bool): TensorFlow verbose mode.
+  - `EXPERIMENT_NAME` (str): Name of the experiment for archiving.
 
 - **Functions**:
   - `main()`: Main function to run game episodes and train the DQN agent.
-
