@@ -17,6 +17,7 @@
     - [Proposing Enhancements](#proposing-enhancements)
     - [Submitting Pull Requests](#submitting-pull-requests)
 8. [License](#license)
+9. [Code Explanation](#code-base-explanation)
 
 ## 1. Introduction
 
